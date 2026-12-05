@@ -221,3 +221,34 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ClearDesk AI - secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Virtual environment
+.venv/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Runtime files
+logs/
+uploads/
+exports/
+
+# IDE settings
+.vscode/
+
+# Testing and cache
+__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
