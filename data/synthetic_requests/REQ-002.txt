@@ -1,0 +1,12 @@
+CLEARDESK AI
+SYNTHETIC ENTERPRISE SERVICE REQUEST
+
+Reference: REQ-002
+Employee: Jordan Lee
+Department: Operations
+Subject: Laptop connectivity issue
+
+Request Description:
+Employee ID SYN-102. The company laptop cannot connect to the corporate network after a software update. Other employees are unaffected.
+
+This document contains fictional demonstration data.

@@ -1,0 +1,16 @@
+{
+    "policy_id": "POL-001",
+    "title": "IT Support and Incident Management",
+    "category": "IT Support",
+    "department": "IT Service Desk",
+    "required_information": [
+        "Employee ID",
+        "Affected system or device",
+        "Description of the issue"
+    ],
+    "rules": [
+        "System outages affecting multiple employees must be escalated.",
+        "Suspected security incidents require immediate human review.",
+        "Employees must never disclose passwords in support requests."
+    ]
+}

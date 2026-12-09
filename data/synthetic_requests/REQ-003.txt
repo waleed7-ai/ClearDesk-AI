@@ -1,0 +1,12 @@
+CLEARDESK AI
+SYNTHETIC ENTERPRISE SERVICE REQUEST
+
+Reference: REQ-003
+Employee: Taylor Smith
+Department: Marketing
+Subject: Business travel reimbursement
+
+Request Description:
+Employee ID SYN-103. Requesting reimbursement of USD 750 for an approved business trip. Supporting receipts and manager approval have not been attached.
+
+This document contains fictional demonstration data.

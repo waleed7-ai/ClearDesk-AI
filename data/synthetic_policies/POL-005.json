@@ -1,0 +1,17 @@
+{
+    "policy_id": "POL-005",
+    "title": "Compliance and Risk Escalation",
+    "category": "Compliance",
+    "department": "Risk and Compliance",
+    "required_information": [
+        "Incident description",
+        "Date of occurrence",
+        "Affected process or system"
+    ],
+    "rules": [
+        "Suspected data breaches require immediate escalation.",
+        "Compliance incidents must have an audit trail.",
+        "AI recommendations must not replace compliance investigations.",
+        "Unverified allegations must not be presented as established facts."
+    ]
+}

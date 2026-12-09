@@ -1,0 +1,16 @@
+{
+    "policy_id": "POL-004",
+    "title": "Employee Services and HR Requests",
+    "category": "Human Resources",
+    "department": "Human Resources",
+    "required_information": [
+        "Employee ID",
+        "Request type",
+        "Relevant dates"
+    ],
+    "rules": [
+        "Employee information must be handled confidentially.",
+        "Employment decisions require authorised human review.",
+        "Sensitive personal information must not be unnecessarily collected."
+    ]
+}

@@ -1,0 +1,18 @@
+{
+    "policy_id": "POL-003",
+    "title": "Expense and Financial Operations",
+    "category": "Finance",
+    "department": "Finance Operations",
+    "required_information": [
+        "Employee ID",
+        "Expense amount",
+        "Business purpose",
+        "Supporting receipt",
+        "Manager approval"
+    ],
+    "rules": [
+        "Expense claims require supporting documentation.",
+        "Claims exceeding USD 500 require additional finance review.",
+        "AI must not authorise payments or reimbursements."
+    ]
+}

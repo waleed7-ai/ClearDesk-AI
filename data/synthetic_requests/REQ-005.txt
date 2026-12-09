@@ -1,0 +1,12 @@
+CLEARDESK AI
+SYNTHETIC ENTERPRISE SERVICE REQUEST
+
+Reference: REQ-005
+Employee: Jamie Wilson
+Department: Customer Services
+Subject: Suspected unauthorised data disclosure
+
+Request Description:
+On December 8, 2026, an internal document may have been accidentally shared with an external recipient. The affected document contains fictional customer information. The incident has not yet been investigated.
+
+This document contains fictional demonstration data.

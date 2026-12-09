@@ -1,0 +1,17 @@
+{
+    "policy_id": "POL-006",
+    "title": "Business Operations and Service Requests",
+    "category": "Operations",
+    "department": "Business Operations",
+    "required_information": [
+        "Employee ID",
+        "Business process",
+        "Request description",
+        "Business justification"
+    ],
+    "rules": [
+        "Operational changes require review by the responsible team.",
+        "Requests affecting multiple departments require coordination.",
+        "Approved actions must be recorded in the audit trail."
+    ]
+}

@@ -1,0 +1,18 @@
+{
+    "policy_id": "POL-002",
+    "title": "Identity and Access Management",
+    "category": "Access Management",
+    "department": "Identity and Access Management",
+    "required_information": [
+        "Employee ID",
+        "Requested system",
+        "Business justification",
+        "Manager approval"
+    ],
+    "rules": [
+        "All access requests require authorised human approval.",
+        "Access must follow the principle of least privilege.",
+        "Missing manager approval must be requested before processing.",
+        "AI must never grant or revoke system access."
+    ]
+}

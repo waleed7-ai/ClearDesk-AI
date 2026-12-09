@@ -1,0 +1,12 @@
+CLEARDESK AI
+SYNTHETIC ENTERPRISE SERVICE REQUEST
+
+Reference: REQ-006
+Employee: Sam Parker
+Department: Operations
+Subject: Automate weekly reporting process
+
+Request Description:
+Employee ID SYN-106. Requesting automation of weekly operational reporting to reduce repetitive spreadsheet preparation across the Finance and Operations departments.
+
+This document contains fictional demonstration data.
