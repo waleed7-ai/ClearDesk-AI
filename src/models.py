@@ -119,3 +119,20 @@ class HumanReview(BaseModel):
     )
 
     assigned_department: str | None = None
+
+class AdditionalInformation(BaseModel):
+
+    model_config = ConfigDict(
+        str_strip_whitespace=True,
+        extra="forbid"
+    )
+
+    submitted_by: str = Field(
+        min_length=2,
+        max_length=100
+    )
+
+    information: str = Field(
+        min_length=10,
+        max_length=5000
+    )
