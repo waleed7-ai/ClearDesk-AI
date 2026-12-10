@@ -1,103 +1,96 @@
 # ClearDesk AI
 
-**Intelligent Enterprise Operations & Workflow Automation**
+**AI-assisted enterprise operations and human-reviewed workflow automation**
 
-ClearDesk AI is an AI-powered enterprise operations platform designed to streamline internal service requests, document processing, human-reviewed recommendations and operational workflows.
+ClearDesk AI is an independent portfolio prototype that turns internal service requests into structured, policy-informed assessments and auditable human decisions. It uses synthetic requests and fictional policies only; it is not an HSBC system or a production banking application.
 
-The project explores how large language models can be integrated with conventional software systems to support reliable, auditable and responsible enterprise automation.
+## What it does
 
-## Project Status
+- Accepts text requests and extracts text from PDF/TXT attachments with bounded input sizes.
+- Classifies requests into seven business categories using Gemini and Pydantic-validated structured outputs.
+- Retrieves relevant local policies, routes cases and generates priorities, missing-information lists, risk flags, recommendations and draft responses.
+- Supports human review, requests for additional information, reanalysis, simulated evidence verification and internal case closure.
+- Stores cases, analysis history and audit events in SQLite; guards workflow transitions and stale processing results.
+- Provides operational analytics, CSV/Excel exports, a searchable policy library and an AI governance workspace.
+- Handles bounded API retries and controlled processing failures.
 
-🚧 Active development — Version 0.1.0
+## Architecture
 
-## Implemented Features
-
-- Gemini API integration and structured JSON generation
-- Centralised application configuration
-- Pydantic-based data validation
-- SQLite database with relational tables
-- Persistent case creation and retrieval
-- Unique case reference generation
-- Case status filtering
-- Case creation audit logging
-- Automated database tests
-
-## Planned Features
-
-- PDF document intelligence
-- AI-powered request classification
-- Policy-grounded recommendations
-- Human approval centre
-- Automated workflow execution
-- Operational analytics dashboard
-- Excel reporting
-- Microsoft Power BI and Power Automate integration exploration
-- AI evaluation and responsible AI documentation
-
-## Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Python | Application development |
-| Google Gemini API | AI processing |
-| Streamlit | Planned application interface |
-| SQLite | Persistent data storage |
-| Pydantic | Data validation |
-| Pandas | Data processing and analytics |
-| PyMuPDF | Document extraction |
-| Plotly | Planned analytics visualisation |
-| Pytest | Automated testing |
-| Git and GitHub | Version control |
-
-## Development Setup
-
-Clone the repository:
-
-```bash
-git clone https://github.com/waleed7-ai/ClearDesk-AI.git
-cd ClearDesk-AI
+```mermaid
+flowchart LR
+    U[Streamlit workspace] --> W[Workflow engine]
+    U --> D[Document processor]
+    D --> W
+    W --> C[AI classifier]
+    C --> G[Gemini API]
+    W --> R[Recommendation engine]
+    R --> P[Local fictional policies]
+    R --> G
+    W --> S[(SQLite)]
+    S --> A[Analytics and exports]
+    A --> U
+    U --> H[Human review]
+    H --> W
 ```
 
-Create a Python 3.13 virtual environment:
+Python, Streamlit, Google Gen AI SDK, Pydantic, SQLite, Pandas, PyMuPDF, Plotly, openpyxl and Pytest.
 
-```bash
-python -m venv .venv
-```
+## Run locally
 
-Activate the environment on Windows PowerShell:
+Tested development environment: Windows, Python 3.13.2. Use your own Gemini API key. API availability and quota depend on your project.
 
 ```powershell
+git clone https://github.com/waleed7-ai/ClearDesk-AI.git
+cd ClearDesk-AI
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-```
-
-Install dependencies:
-
-```bash
 python -m pip install -r requirements-lock.txt
+Copy-Item .env.example .env
 ```
 
-Copy `.env.example` to `.env` and configure your own Gemini API key.
+Edit `.env` and replace the placeholder `GEMINI_API_KEY` with your key. The configured model is `gemini-3.5-flash`; use an available compatible model if necessary. Changing models requires reevaluation. Never commit `.env`.
 
-Initialize the database:
-
-```bash
+```powershell
 python -c "from src.database import db; db.initialize()"
+python -m streamlit run app.py
 ```
 
-## Testing
+## Demonstration
 
-Run the automated database tests:
+Open Submit Request and use a synthetic example from `data/synthetic_requests/`. Process it, inspect the recommendation, and use the Review Queue to record a human decision. For missing information, request additional details and reanalyse. Review the audit trail in Case Management and the operational metrics in Analytics. Completion is internal only; no external access, payment or message is executed.
 
-```bash
-python -m pytest tests/test_database.py -v
+## Testing and evaluation
+
+```powershell
+python -m pytest tests/ -q
+python -m scripts.run_benchmark --request REQ-001
 ```
 
-## Responsible AI
+The benchmark uses live API calls; avoid running repeatedly when quota is exhausted.
 
-ClearDesk AI is designed around human oversight, validated AI outputs, controlled workflow execution and auditability.
+| Evidence (10 December 2026) | Observed result |
+|---|---|
+| Automated tests | 119 passed in 4.90 s |
+| Baseline classification and routing | 6/8 correct across completed baseline runs |
+| Targeted prompt refinement | Both previously incorrect cases corrected |
+| Baseline valid policy IDs / human review indicator | 8/8 each |
+| Baseline mean successful assessment duration | 10.749 s |
+| Live retry recovery | HTTP 503 and 429 recovered in one targeted run |
+| Final full regression | 0/8 completed due to provider errors; accuracy not measurable |
 
-The project uses synthetic data and fictional enterprise policies. It does not use confidential banking information and is not affiliated with any financial institution.
+The eight synthetic cases are developer-defined, not independent validation. No production accuracy, productivity savings or security guarantee is claimed. See [evaluation report](reports/evaluation_report.md) for denominators, raw evidence and limitations.
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Business requirements](docs/business_requirements.md)
+- [Responsible AI](docs/responsible_ai.md)
+- [Evaluation report](reports/evaluation_report.md)
+
+## Limitations and roadmap
+
+Reviewer identities and evidence are self-reported; no production authentication or RBAC. Audit records are not tamper-proof. AI output may be incorrect, and prompt injection detection is not guaranteed. Gemini receives request content and may be unavailable. Future work: independent evaluation, asynchronous processing, quota-aware scheduling, authenticated review, security escalation and Microsoft Power BI/Power Automate integration. CSV/Excel export is implemented; native Microsoft integrations are not claimed.
 
 ## License
 
-MIT License.
+MIT (see repository license).

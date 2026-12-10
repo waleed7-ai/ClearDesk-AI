@@ -21,3 +21,7 @@ The workflow supports controlled processing failures, retries, interrupted-proce
 ## Before production use
 
 Require authenticated identities, role-based authorization, independent evidence validation, secure storage and transport, managed secrets, retention controls, tamper-resistant audit storage, monitoring, security testing, broader evaluation and formal organizational approval. A dedicated security escalation and clearance process would be needed for flagged cases. Do not deploy with real banking data without these controls and appropriate privacy and compliance review.
+
+## Evaluation evidence and provider constraints
+
+The baseline classified 6/8 completed synthetic scenarios correctly. Two errors were corrected in targeted reruns after prompt refinement. A full final regression was blocked by provider rate limiting, so final-version accuracy remains unknown. Bounded retries recovered from HTTP 503 and 429 in a targeted run but could not overcome sustained quota exhaustion. See the [evaluation report](../reports/evaluation_report.md).
