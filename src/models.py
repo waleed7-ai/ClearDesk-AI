@@ -136,3 +136,12 @@ class AdditionalInformation(BaseModel):
         min_length=10,
         max_length=5000
     )
+
+# Deliberately narrow supported verification requirement for this prototype.
+MANAGER_VERIFICATION = "Formal independent verification of line manager approval"
+
+class VerificationEvidence(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    evidence_reference: str = Field(min_length=5, max_length=200)
+    justification: str = Field(min_length=20, max_length=2000)
+    simulated: bool = Field(default=True)

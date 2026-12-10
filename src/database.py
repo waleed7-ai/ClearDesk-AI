@@ -13,7 +13,7 @@ from src.models import (
     CaseStatus,
     HumanReview,
     ReviewAction,
-    AdditionalInformation
+    AdditionalInformation, VerificationEvidence, MANAGER_VERIFICATION, RequestCategory
 )
 
 from src.recommendation_engine import CaseAnalysis
@@ -126,6 +126,17 @@ class Database:
                         REFERENCES cases(id)
                 );
 
+                CREATE TABLE IF NOT EXISTS human_verifications (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    case_id INTEGER NOT NULL REFERENCES cases(id),
+                    analysis_created_at TEXT NOT NULL,
+                    requirement TEXT NOT NULL,
+                    reviewer_name TEXT NOT NULL,
+                    evidence_reference TEXT NOT NULL,
+                    justification TEXT NOT NULL,
+                    created_at TEXT NOT NULL
+                );
+                CREATE INDEX IF NOT EXISTS idx_verifications_case ON human_verifications(case_id);
                 CREATE INDEX IF NOT EXISTS idx_history_case
                     ON analysis_history(case_id);
 
@@ -472,7 +483,8 @@ class Database:
         self,
         case_id: int,
         review: HumanReview,
-        expected_version: str | None = None
+        expected_version: str | None = None,
+        verification: VerificationEvidence | None = None
     ):
 
         status_mapping = {
@@ -518,7 +530,7 @@ class Database:
                 raise WorkflowStateError("Case changed. Refresh before reviewing.")
 
             analysis_row = connection.execute("""
-                SELECT analysis_json
+                SELECT analysis_json, created_at
                 FROM ai_analyses
                 WHERE case_id = ?
             """, (case_id,)).fetchone()
@@ -534,9 +546,16 @@ class Database:
 
             assigned_department = case["assigned_department"]
 
+            if verification is not None:
+                if (review.action != ReviewAction.APPROVE or expected_version is None
+                    or not verification.simulated
+                    or analysis.category != RequestCategory.ACCESS_MANAGEMENT
+                    or analysis.recommendation.missing_information != [MANAGER_VERIFICATION]):
+                    raise WorkflowStateError("Verification is not applicable to this decision.")
+
             if review.action == ReviewAction.APPROVE:
 
-                if analysis.recommendation.missing_information:
+                if analysis.recommendation.missing_information and verification is None:
                     raise WorkflowStateError(
                         "Resolve missing information "
                         "before approving this case."
@@ -554,6 +573,25 @@ class Database:
                         "Suspicious requests require "
                         "specialist investigation."
                     )
+
+            if verification is not None:
+                connection.execute("""
+                    INSERT INTO human_verifications
+                    (case_id, analysis_created_at, requirement, reviewer_name,
+                     evidence_reference, justification, created_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                """, (case_id, analysis_row["created_at"], MANAGER_VERIFICATION,
+                      review.reviewer_name, verification.evidence_reference,
+                      verification.justification, timestamp))
+                connection.execute("""
+                    INSERT INTO audit_logs (case_id, action, actor, details, created_at)
+                    VALUES (?, ?, ?, ?, ?)
+                """, (case_id, "HUMAN_VERIFICATION_RECORDED", review.reviewer_name,
+                      json.dumps({"requirement": MANAGER_VERIFICATION,
+                                  "analysis_created_at": analysis_row["created_at"],
+                                  "evidence_reference": verification.evidence_reference,
+                                  "justification": verification.justification,
+                                  "simulated": True}), timestamp))
 
             if review.action == ReviewAction.REASSIGN:
 

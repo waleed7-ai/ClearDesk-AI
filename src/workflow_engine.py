@@ -10,7 +10,7 @@ from src.models import (
     RequestInput,
     CaseStatus,
     HumanReview,
-    AdditionalInformation
+    AdditionalInformation, VerificationEvidence
 )
 
 from src.recommendation_engine import (
@@ -138,13 +138,14 @@ class WorkflowEngine:
         self,
         case_id: int,
         review: HumanReview,
-        expected_version: str | None = None
+        expected_version: str | None = None,
+        verification: VerificationEvidence | None = None
     ):
 
         return self.database.apply_review(
             case_id,
             review,
-            expected_version
+            expected_version, verification
         )
     def submit_additional_information(
         self,

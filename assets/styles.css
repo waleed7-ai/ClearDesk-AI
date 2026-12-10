@@ -1,0 +1,472 @@
+/* ========================================
+   ClearDesk AI — Enterprise Design System
+   ======================================== */
+
+:root {
+    --cd-navy: #142238;
+    --cd-blue: #2563EB;
+    --cd-background: #F4F6FA;
+    --cd-surface: #FFFFFF;
+    --cd-text: #142238;
+    --cd-muted: #64748B;
+    --cd-border: #E2E8F0;
+    --cd-success: #059669;
+    --cd-warning: #D97706;
+    --cd-danger: #DC2626;
+}
+
+/* Application canvas */
+
+.stApp {
+    background-color: var(--cd-background);
+}
+
+.block-container {
+    max-width: 1600px;
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+}
+
+/* Typography */
+
+h1, h2, h3 {
+    color: var(--cd-text);
+    letter-spacing: -0.035em;
+}
+
+h1 {
+    font-weight: 750;
+}
+
+h2, h3 {
+    font-weight: 650;
+}
+
+/* Sidebar */
+
+[data-testid="stSidebar"] {
+    background: var(--cd-navy);
+    border-right: 1px solid #26364D;
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label {
+    color: #E2E8F0;
+}
+
+/* Branding */
+
+.cd-brand {
+    padding: 12px 0 24px 0;
+}
+
+.cd-brand-name {
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -1px;
+    color: #FFFFFF;
+}
+
+.cd-brand-accent {
+    color: #60A5FA;
+}
+
+.cd-brand-subtitle {
+    color: #94A3B8;
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    margin-top: 5px;
+    text-transform: uppercase;
+}
+
+/* Page headers */
+
+.cd-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--cd-blue);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.cd-page-title {
+    font-size: 32px;
+    font-weight: 750;
+    letter-spacing: -1.2px;
+    color: var(--cd-text);
+    margin-bottom: 6px;
+}
+
+.cd-page-description {
+    font-size: 14px;
+    color: var(--cd-muted);
+    margin-bottom: 24px;
+}
+
+/* Metric cards */
+
+.cd-metric {
+    background: var(--cd-surface);
+    border: 1px solid var(--cd-border);
+    border-radius: 12px;
+    padding: 22px;
+    min-height: 130px;
+    box-shadow: 0 2px 6px rgba(20, 34, 56, 0.03);
+}
+
+.cd-metric-label {
+    color: var(--cd-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cd-metric-value {
+    color: var(--cd-text);
+    font-size: 34px;
+    font-weight: 750;
+    margin-top: 8px;
+    letter-spacing: -1px;
+}
+
+.cd-metric-description {
+    color: var(--cd-muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* Buttons */
+
+.stButton > button,
+.stDownloadButton > button,
+.stFormSubmitButton > button {
+    border-radius: 8px;
+    font-weight: 600;
+    min-height: 40px;
+    transition: background-color 150ms ease;
+}
+
+/* Tables */
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--cd-border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Status indicators */
+
+.cd-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cd-status-success {
+    color: #047857;
+    background: #D1FAE5;
+}
+
+.cd-status-warning {
+    color: #92400E;
+    background: #FEF3C7;
+}
+
+.cd-status-danger {
+    color: #B91C1C;
+    background: #FEE2E2;
+}
+
+.cd-status-info {
+    color: #1D4ED8;
+    background: #DBEAFE;
+}
+
+/* Empty states */
+
+.cd-empty {
+    background: var(--cd-surface);
+    border: 1px dashed #CBD5E1;
+    border-radius: 12px;
+    padding: 40px 24px;
+    text-align: center;
+}
+
+.cd-empty-title {
+    color: var(--cd-text);
+    font-size: 17px;
+    font-weight: 650;
+}
+
+.cd-empty-description {
+    color: var(--cd-muted);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* Footer */
+
+.cd-footer {
+    color: var(--cd-muted);
+    font-size: 11px;
+    padding-top: 20px;
+    margin-top: 32px;
+    border-top: 1px solid var(--cd-border);
+}
+
+/* Sidebar navigation */
+
+[data-testid="stSidebar"] .stButton > button {
+    justify-content: flex-start;
+    text-align: left;
+    padding: 10px 14px;
+    min-height: 44px;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+[data-testid="stSidebar"] button[kind="secondary"] {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #CBD5E1;
+}
+
+[data-testid="stSidebar"] button[kind="secondary"]:hover {
+    background: #22344D;
+    border-color: #334155;
+    color: #FFFFFF;
+}
+
+[data-testid="stSidebar"] button[kind="primary"] {
+    background: #2563EB;
+    border-color: #2563EB;
+    color: #FFFFFF;
+}
+
+[data-testid="stSidebar"] .stButton button p {
+    font-size: 13px;
+    font-weight: 550;
+}
+
+[data-testid="stSidebar"] button svg {
+    color: inherit;
+}
+
+[data-testid="stSidebar"] hr {
+    border-color: #334155;
+}
+
+/* Dashboard panels */
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: 12px;
+}
+
+[data-testid="stHeader"] {
+    background: #F4F6FA;
+}
+/* ========================================
+   Phase 5 — Visual Refinements
+   ======================================== */
+
+/* Improve workspace density */
+
+.block-container {
+    padding-top: 1.8rem;
+    padding-bottom: 2rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+}
+
+/* Sidebar spacing */
+
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+    padding-top: 0.5rem;
+}
+
+.cd-brand {
+    padding: 4px 0 12px 0;
+}
+
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+    gap: 0.45rem;
+}
+
+[data-testid="stSidebar"] .stButton > button {
+    min-height: 40px;
+    padding: 8px 12px;
+}
+
+/* Sidebar heading contrast */
+
+[data-testid="stSidebar"] h5 {
+    color: #94A3B8 !important;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+[data-testid="stSidebar"] small {
+    color: #94A3B8 !important;
+}
+
+/* More compact page headings */
+
+.cd-page-title {
+    font-size: 30px;
+}
+
+.cd-page-description {
+    margin-bottom: 18px;
+}
+
+/* Refined metric cards */
+
+.cd-metric {
+    min-height: 112px;
+    padding: 18px 20px;
+    border-radius: 10px;
+}
+
+.cd-metric-value {
+    font-size: 32px;
+    margin-top: 5px;
+}
+
+/* White dashboard panels */
+
+[data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stVerticalBlock"][height] {
+    border-radius: 12px;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #FFFFFF;
+    border-color: #E2E8F0;
+}
+
+/* Dashboard section headings */
+
+h3 {
+    font-size: 1.25rem !important;
+    font-weight: 650;
+    letter-spacing: -0.4px;
+}
+
+/* Consistent empty states */
+
+.cd-empty {
+    min-height: 150px;
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    background: #F8FAFC;
+}
+
+.cd-empty-title {
+    font-size: 15px;
+}
+
+.cd-empty-description {
+    font-size: 12px;
+    max-width: 320px;
+    line-height: 1.6;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+    .block-container {
+        padding-left: 1.2rem;
+        padding-right: 1.2rem;
+    }
+
+    .cd-metric {
+        padding: 14px;
+    }
+
+    .cd-page-title {
+        font-size: 26px;
+    }
+}
+/* ========================================
+   Request Submission Interface
+   ======================================== */
+
+[data-testid="stTextInput"] input {
+    border-radius: 8px;
+    min-height: 42px;
+}
+
+[data-testid="stTextArea"] textarea {
+    border-radius: 8px;
+    line-height: 1.6;
+}
+
+[data-testid="stFileUploaderDropzone"] {
+    background-color: #F8FAFC;
+    border: 1px dashed #94A3B8;
+    border-radius: 10px;
+    padding: 24px;
+}
+
+[data-testid="stFileUploaderDropzone"]:hover {
+    border-color: #2563EB;
+}
+
+[data-testid="stWidgetLabel"] p {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+[data-testid="stExpander"] {
+    border-radius: 8px;
+}
+
+[data-testid="stAlert"] {
+    border-radius: 8px;
+}
+
+[data-testid="stMetricValue"] {
+    font-weight: 700;
+    letter-spacing: -0.6px;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #64748B;
+}
+/* Dashboard layout corrections */
+
+.block-container {
+    padding-top: 3rem;
+}
+
+/* Support newer Streamlit container structure */
+
+[data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stVerticalBlockBorderWrapper"] > div,
+[data-testid="stVerticalBlock"][style*="border"] {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+}
+
+/* Prevent oversized metric text */
+
+[data-testid="stMetricValue"] {
+    font-size: 1.5rem;
+}
+
+/* Improve chart presentation */
+
+[data-testid="stPlotlyChart"] {
+    border-radius: 8px;
+    overflow: hidden;
+}

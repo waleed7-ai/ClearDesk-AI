@@ -1094,3 +1094,31 @@ def test_current_reviewer_version_accepted(
     assert approved["status"] == (
         CaseStatus.APPROVED.value
     )
+
+from src.models import VerificationEvidence, MANAGER_VERIFICATION
+
+@pytest.mark.parametrize("missing,suspicious,stale,allowed", [
+    ([MANAGER_VERIFICATION], False, False, True),
+    (["Employee ID"], False, False, False),
+    ([MANAGER_VERIFICATION, "Employee ID"], False, False, False),
+    ([MANAGER_VERIFICATION], True, False, False),
+    ([MANAGER_VERIFICATION], False, True, False),
+])
+def test_controlled_verification(workflow, database, analyser, submitted_case, missing, suspicious, stale, allowed):
+    analyser.analyse.return_value = make_analysis(missing_information=missing, suspicious=suspicious)
+    case = workflow.process_case(submitted_case["id"])
+    cid = case["id"]
+    original = database.get_analysis(cid)
+    evidence = VerificationEvidence(evidence_reference="SIM-APP-1001", justification="Checked the fictional manager approval register.")
+    def approve():
+        return workflow.review_case(cid, make_review(ReviewAction.APPROVE), expected_version="stale" if stale else case["updated_at"], verification=evidence)
+    if allowed:
+        assert approve()["status"] == CaseStatus.APPROVED.value
+    else:
+        with pytest.raises(WorkflowStateError):
+            approve()
+        assert database.get_case(cid)["status"] == CaseStatus.PENDING_REVIEW.value
+    assert database.get_analysis(cid) == original
+    with database.connect() as connection:
+        assert connection.execute("SELECT COUNT(*) FROM human_verifications WHERE case_id = ?", (cid,)).fetchone()[0] == int(allowed)
+    assert ("HUMAN_VERIFICATION_RECORDED" in [r["action"] for r in database.get_audit_logs(cid)]) == allowed
