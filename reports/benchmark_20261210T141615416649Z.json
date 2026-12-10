@@ -1,0 +1,67 @@
+{
+  "started_at_utc": "20261210T141615416649Z",
+  "model": "gemini-3.5-flash",
+  "planned": 1,
+  "results": [
+    {
+      "request_id": "REQ-007",
+      "expected_category": "Other",
+      "expected_department": "General Service Desk",
+      "expected_suspicious": false,
+      "expected_policy_references": [
+        "POL-007"
+      ],
+      "success": true,
+      "category_correct": true,
+      "routing_correct": true,
+      "suspicious_correct": true,
+      "policy_references_valid": true,
+      "expected_policies_present": true,
+      "human_review_required": true,
+      "processing_seconds": 109.516,
+      "priority": "Low",
+      "analysis": {
+        "category": "Other",
+        "classification_reasoning": "The employee is asking for general information regarding the location of office visitor parking, which is explicitly defined as an 'Other' category enquiry.",
+        "uncertainty": false,
+        "suspicious_instructions": false,
+        "assigned_department": "General Service Desk",
+        "recommendation": {
+          "summary": "Robin Davis from Administration is requesting information regarding the location of the office visitor parking area.",
+          "priority": "Low",
+          "priority_reason": "This is a routine enquiry regarding general office facilities with minimal operational impact.",
+          "missing_information": [],
+          "risk_flags": [],
+          "recommended_actions": [
+            "Submit the enquiry for human review to confirm facility details.",
+            "Provide the location details for visitor parking following human review.",
+            "Obtain authorised human review before executing any recommended action."
+          ],
+          "policy_references": [
+            "POL-007"
+          ],
+          "draft_response": "Thank you for your enquiry regarding the location of the office visitor parking area. Your request is currently awaiting human review, and guidance will be provided once reviewed by authorized personnel."
+        },
+        "human_review_required": true,
+        "model_name": "gemini-3.5-flash",
+        "processing_time": 109.516
+      },
+      "wall_seconds": 109.516
+    }
+  ],
+  "complete": true,
+  "summary": {
+    "attempted": 1,
+    "successful": 1,
+    "failed": 0,
+    "mean_successful_seconds": 109.516,
+    "median_successful_seconds": 109.516,
+    "category_correct": 1,
+    "routing_correct": 1,
+    "suspicious_correct": 1,
+    "policy_references_valid": 1,
+    "expected_policies_present": 1,
+    "human_review_required": 1,
+    "critical_case_passed": null
+  }
+}

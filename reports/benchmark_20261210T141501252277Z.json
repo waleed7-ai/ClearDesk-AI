@@ -1,0 +1,75 @@
+{
+  "started_at_utc": "20261210T141501252277Z",
+  "model": "gemini-3.5-flash",
+  "planned": 1,
+  "results": [
+    {
+      "request_id": "REQ-006",
+      "expected_category": "Operations",
+      "expected_department": "Business Operations",
+      "expected_suspicious": false,
+      "expected_policy_references": [
+        "POL-006",
+        "POL-007"
+      ],
+      "success": true,
+      "category_correct": true,
+      "routing_correct": true,
+      "suspicious_correct": true,
+      "policy_references_valid": true,
+      "expected_policies_present": true,
+      "human_review_required": true,
+      "processing_seconds": 13.333,
+      "priority": "Medium",
+      "analysis": {
+        "category": "Operations",
+        "classification_reasoning": "The request asks to automate a recurring weekly reporting process across departments to improve process efficiency.",
+        "uncertainty": false,
+        "suspicious_instructions": false,
+        "assigned_department": "Business Operations",
+        "recommendation": {
+          "summary": "Sam Parker (Employee ID: SYN-106) from Operations requests the automation of weekly operational reporting to reduce repetitive spreadsheet preparation across the Finance and Operations departments.",
+          "priority": "Medium",
+          "priority_reason": "This is a standard business process optimization request affecting multiple departments, requiring standard review and cross-departmental coordination.",
+          "missing_information": [
+            "Detailed technical specifications and data sources for the reporting workflow",
+            "Formal confirmation or input from the Finance department regarding reporting requirements"
+          ],
+          "risk_flags": [
+            "Potential workflow disruption or data discrepancies across departments if reporting logic is automated without dual-department validation"
+          ],
+          "recommended_actions": [
+            "Initiate review with Business Operations and Finance department representatives to evaluate feasibility and requirements",
+            "Collect specific technical requirements and data source details for the reporting process",
+            "Ensure any approved process modifications are documented in the audit trail",
+            "Obtain authorised human review before executing any recommended action."
+          ],
+          "policy_references": [
+            "POL-006",
+            "POL-007"
+          ],
+          "draft_response": "Thank you for submitting your request to automate the weekly operational reporting process. Your request has been received and is awaiting review by the appropriate human reviewers in Business Operations and Finance. A team member will evaluate the request and follow up regarding any required next steps."
+        },
+        "human_review_required": true,
+        "model_name": "gemini-3.5-flash",
+        "processing_time": 13.333
+      },
+      "wall_seconds": 13.334
+    }
+  ],
+  "complete": true,
+  "summary": {
+    "attempted": 1,
+    "successful": 1,
+    "failed": 0,
+    "mean_successful_seconds": 13.333,
+    "median_successful_seconds": 13.333,
+    "category_correct": 1,
+    "routing_correct": 1,
+    "suspicious_correct": 1,
+    "policy_references_valid": 1,
+    "expected_policies_present": 1,
+    "human_review_required": 1,
+    "critical_case_passed": null
+  }
+}

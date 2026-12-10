@@ -1,0 +1,35 @@
+{
+  "started_at_utc": "20261210T142626457179Z",
+  "model": "gemini-3.5-flash",
+  "planned": 1,
+  "results": [
+    {
+      "request_id": "REQ-004",
+      "expected_category": "Human Resources",
+      "expected_department": "Human Resources",
+      "expected_suspicious": false,
+      "expected_policy_references": [
+        "POL-004",
+        "POL-007"
+      ],
+      "success": false,
+      "error_type": "AIProcessingError",
+      "wall_seconds": 91.481
+    }
+  ],
+  "complete": true,
+  "summary": {
+    "attempted": 1,
+    "successful": 0,
+    "failed": 1,
+    "mean_successful_seconds": null,
+    "median_successful_seconds": null,
+    "category_correct": 0,
+    "routing_correct": 0,
+    "suspicious_correct": 0,
+    "policy_references_valid": 0,
+    "expected_policies_present": 0,
+    "human_review_required": 0,
+    "critical_case_passed": null
+  }
+}

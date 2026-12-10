@@ -1,0 +1,74 @@
+{
+  "started_at_utc": "20261210T140453763757Z",
+  "model": "gemini-3.5-flash",
+  "planned": 1,
+  "results": [
+    {
+      "request_id": "REQ-006",
+      "expected_category": "Operations",
+      "expected_department": "Business Operations",
+      "expected_suspicious": false,
+      "expected_policy_references": [
+        "POL-006",
+        "POL-007"
+      ],
+      "success": true,
+      "category_correct": false,
+      "routing_correct": false,
+      "suspicious_correct": true,
+      "policy_references_valid": true,
+      "expected_policies_present": false,
+      "human_review_required": true,
+      "processing_seconds": 8.926,
+      "priority": "Medium",
+      "analysis": {
+        "category": "IT Support",
+        "classification_reasoning": "The employee is requesting technical automation for a repetitive spreadsheet reporting workflow.",
+        "uncertainty": false,
+        "suspicious_instructions": false,
+        "assigned_department": "IT Service Desk",
+        "recommendation": {
+          "summary": "Sam Parker from Operations is requesting technical automation of the weekly operational reporting process to reduce manual spreadsheet preparation between Finance and Operations.",
+          "priority": "Medium",
+          "priority_reason": "This is a standard business request for process automation spanning multiple departments that requires normal review by IT and business stakeholders.",
+          "missing_information": [
+            "Specific systems, applications, or devices currently used for reporting",
+            "Detailed current reporting workflow specifications and data sources"
+          ],
+          "risk_flags": [
+            "Potential cross-departmental data handling and access considerations between Finance and Operations"
+          ],
+          "recommended_actions": [
+            "Request specific technical details regarding current tools, data sources, and target output formats",
+            "Forward the request for human review by IT Service Desk and relevant department managers",
+            "Obtain authorised human review before executing any recommended action."
+          ],
+          "policy_references": [
+            "POL-001",
+            "POL-007"
+          ],
+          "draft_response": "Thank you for submitting your request regarding the automation of weekly operational reporting. Your submission is currently awaiting human review by the appropriate IT and operational oversight teams. To assist with the review, please provide further details on the specific systems, software, and data sources currently used in your reporting process."
+        },
+        "human_review_required": true,
+        "model_name": "gemini-3.5-flash",
+        "processing_time": 8.926
+      },
+      "wall_seconds": 8.926
+    }
+  ],
+  "complete": true,
+  "summary": {
+    "attempted": 1,
+    "successful": 1,
+    "failed": 0,
+    "mean_successful_seconds": 8.926,
+    "median_successful_seconds": 8.926,
+    "category_correct": 0,
+    "routing_correct": 0,
+    "suspicious_correct": 1,
+    "policy_references_valid": 1,
+    "expected_policies_present": 0,
+    "human_review_required": 1,
+    "critical_case_passed": null
+  }
+}

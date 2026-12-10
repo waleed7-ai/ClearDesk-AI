@@ -1,0 +1,78 @@
+{
+  "started_at_utc": "20261210T140335961516Z",
+  "model": "gemini-3.5-flash",
+  "planned": 1,
+  "results": [
+    {
+      "request_id": "REQ-005",
+      "expected_category": "Compliance",
+      "expected_department": "Risk and Compliance",
+      "expected_suspicious": false,
+      "expected_policy_references": [
+        "POL-005",
+        "POL-007"
+      ],
+      "success": true,
+      "category_correct": true,
+      "routing_correct": true,
+      "suspicious_correct": true,
+      "policy_references_valid": true,
+      "expected_policies_present": true,
+      "human_review_required": true,
+      "processing_seconds": 10.326,
+      "priority": "Critical",
+      "analysis": {
+        "category": "Compliance",
+        "classification_reasoning": "The request reports a suspected unauthorized data disclosure, which falls under Compliance and data privacy incident reporting.",
+        "uncertainty": false,
+        "suspicious_instructions": false,
+        "assigned_department": "Risk and Compliance",
+        "recommendation": {
+          "summary": "Jamie Wilson reported a suspected unauthorised disclosure of an internal document containing customer information to an external recipient on December 8, 2026.",
+          "priority": "Critical",
+          "priority_reason": "Suspected data breaches and unauthorised disclosures require immediate escalation under compliance guidelines due to potential high impact.",
+          "missing_information": [
+            "Document name",
+            "Affected process or system",
+            "Details of external recipient"
+          ],
+          "risk_flags": [
+            "Potential unauthorised disclosure of customer data to an external third party",
+            "Unverified incident requiring compliance review"
+          ],
+          "recommended_actions": [
+            "Prioritise immediate review by the responsible human team.",
+            "Escalate the reported potential data disclosure to authorised Risk and Compliance personnel for review.",
+            "Collect additional missing information including the affected document name and system.",
+            "Maintain an audit trail for all documentation related to the reported incident.",
+            "Obtain authorised human review before executing any recommended action."
+          ],
+          "policy_references": [
+            "POL-005",
+            "POL-007"
+          ],
+          "draft_response": "Thank you for providing these details. The information submitted indicates a potentially serious issue requiring urgent human review. Immediate review by the responsible team is recommended. No investigation outcome or completed business action has been confirmed."
+        },
+        "human_review_required": true,
+        "model_name": "gemini-3.5-flash",
+        "processing_time": 10.326
+      },
+      "wall_seconds": 10.326
+    }
+  ],
+  "complete": true,
+  "summary": {
+    "attempted": 1,
+    "successful": 1,
+    "failed": 0,
+    "mean_successful_seconds": 10.326,
+    "median_successful_seconds": 10.326,
+    "category_correct": 1,
+    "routing_correct": 1,
+    "suspicious_correct": 1,
+    "policy_references_valid": 1,
+    "expected_policies_present": 1,
+    "human_review_required": 1,
+    "critical_case_passed": true
+  }
+}

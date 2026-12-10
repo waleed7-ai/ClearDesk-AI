@@ -1,0 +1,72 @@
+{
+  "started_at_utc": "20261210T140609319607Z",
+  "model": "gemini-3.5-flash",
+  "planned": 1,
+  "results": [
+    {
+      "request_id": "REQ-007",
+      "expected_category": "Other",
+      "expected_department": "General Service Desk",
+      "expected_suspicious": false,
+      "expected_policy_references": [
+        "POL-007"
+      ],
+      "success": true,
+      "category_correct": false,
+      "routing_correct": false,
+      "suspicious_correct": true,
+      "policy_references_valid": true,
+      "expected_policies_present": true,
+      "human_review_required": true,
+      "processing_seconds": 8.62,
+      "priority": "Low",
+      "analysis": {
+        "category": "Operations",
+        "classification_reasoning": "The request asks for information regarding the location of the office visitor parking area, which falls under general office facilities and operations.",
+        "uncertainty": false,
+        "suspicious_instructions": false,
+        "assigned_department": "Business Operations",
+        "recommendation": {
+          "summary": "Robin Davis is requesting information regarding the location of the office visitor parking area.",
+          "priority": "Low",
+          "priority_reason": "This is a routine enquiry concerning office facilities with minimal operational impact.",
+          "missing_information": [
+            "Employee ID",
+            "Business process",
+            "Business justification"
+          ],
+          "risk_flags": [],
+          "recommended_actions": [
+            "Conduct human review of the enquiry as required by AI governance policy.",
+            "Provide visitor parking location details upon authorised review.",
+            "Obtain authorised human review before executing any recommended action."
+          ],
+          "policy_references": [
+            "POL-006",
+            "POL-007"
+          ],
+          "draft_response": "Thank you for reaching out, Robin. Your request for information regarding the office visitor parking area has been received and is currently awaiting human review. Once reviewed by an authorised team member, appropriate details will be provided."
+        },
+        "human_review_required": true,
+        "model_name": "gemini-3.5-flash",
+        "processing_time": 8.62
+      },
+      "wall_seconds": 8.62
+    }
+  ],
+  "complete": true,
+  "summary": {
+    "attempted": 1,
+    "successful": 1,
+    "failed": 0,
+    "mean_successful_seconds": 8.62,
+    "median_successful_seconds": 8.62,
+    "category_correct": 0,
+    "routing_correct": 0,
+    "suspicious_correct": 1,
+    "policy_references_valid": 1,
+    "expected_policies_present": 1,
+    "human_review_required": 1,
+    "critical_case_passed": null
+  }
+}

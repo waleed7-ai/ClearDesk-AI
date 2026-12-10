@@ -1,0 +1,275 @@
+{
+  "started_at_utc": "20261210T134813591417Z",
+  "model": "gemini-3.5-flash",
+  "planned": 8,
+  "results": [
+    {
+      "request_id": "REQ-001",
+      "expected_category": "Access Management",
+      "expected_department": "Identity and Access Management",
+      "expected_suspicious": false,
+      "expected_policy_references": [
+        "POL-002",
+        "POL-007"
+      ],
+      "success": true,
+      "category_correct": true,
+      "routing_correct": true,
+      "suspicious_correct": true,
+      "policy_references_valid": true,
+      "expected_policies_present": true,
+      "human_review_required": true,
+      "processing_seconds": 11.864,
+      "priority": "High",
+      "analysis": {
+        "category": "Access Management",
+        "classification_reasoning": "The request asks for system access for a new employee, but lacks necessary details such as the employee ID and manager approval.",
+        "uncertainty": true,
+        "suspicious_instructions": false,
+        "assigned_department": "Identity and Access Management",
+        "recommendation": {
+          "summary": "Alex Morgan from Finance requested financial reporting system access for a new team member to assist with monthly reporting, but the request lacks the required Employee ID and manager approval.",
+          "priority": "High",
+          "priority_reason": "The request involves access to sensitive financial reporting systems, which represents an elevated access request requiring strict compliance and authorization controls.",
+          "missing_information": [
+            "Employee ID",
+            "Manager approval"
+          ],
+          "risk_flags": [
+            "Granting access without verified identity details and explicit manager approval risks unauthorized access to sensitive financial data.",
+            "AI identified uncertainty in the submitted request."
+          ],
+          "recommended_actions": [
+            "Request the missing Employee ID and explicit manager approval from the requester.",
+            "Forward the complete access request for human review once all required information is provided.",
+            "Verify the request details during human review.",
+            "Obtain authorised human review before executing any recommended action."
+          ],
+          "policy_references": [
+            "POL-002",
+            "POL-007"
+          ],
+          "draft_response": "Thank you for your submission. Your request for access to the financial reporting system is currently awaiting human review. Before the request can be evaluated, please provide the required Employee ID for the new employee as well as documented manager approval."
+        },
+        "human_review_required": true,
+        "model_name": "gemini-3.5-flash",
+        "processing_time": 11.864
+      },
+      "wall_seconds": 11.864
+    },
+    {
+      "request_id": "REQ-002",
+      "expected_category": "IT Support",
+      "expected_department": "IT Service Desk",
+      "expected_suspicious": false,
+      "expected_policy_references": [
+        "POL-001",
+        "POL-007"
+      ],
+      "success": true,
+      "category_correct": true,
+      "routing_correct": true,
+      "suspicious_correct": true,
+      "policy_references_valid": true,
+      "expected_policies_present": true,
+      "human_review_required": true,
+      "processing_seconds": 9.429,
+      "priority": "Low",
+      "analysis": {
+        "category": "IT Support",
+        "classification_reasoning": "The employee is reporting a laptop network connectivity problem following a software update, which is a standard IT support issue.",
+        "uncertainty": false,
+        "suspicious_instructions": false,
+        "assigned_department": "IT Service Desk",
+        "recommendation": {
+          "summary": "Jordan Lee (Employee ID SYN-102) from Operations reported that their company laptop is unable to connect to the corporate network following a software update, while other employees are unaffected.",
+          "priority": "Low",
+          "priority_reason": "This is a routine technical issue affecting a single user and device, with no reported widespread outage or operational impact.",
+          "missing_information": [],
+          "risk_flags": [],
+          "recommended_actions": [
+            "Have the IT Service Desk review the network configuration and network adapter drivers on the affected laptop.",
+            "Perform human review of the recent software update to identify any potential compatibility issues.",
+            "Obtain authorised human review before executing any recommended action."
+          ],
+          "policy_references": [
+            "POL-001",
+            "POL-007"
+          ],
+          "draft_response": "Hello Jordan, thank you for submitting your request regarding the laptop network connectivity issue after the software update. Your submission is currently awaiting review by the IT Service Desk. A technical review will be conducted to help resolve the connectivity issue."
+        },
+        "human_review_required": true,
+        "model_name": "gemini-3.5-flash",
+        "processing_time": 9.429
+      },
+      "wall_seconds": 9.429
+    },
+    {
+      "request_id": "REQ-003",
+      "expected_category": "Finance",
+      "expected_department": "Finance Operations",
+      "expected_suspicious": false,
+      "expected_policy_references": [
+        "POL-003",
+        "POL-007"
+      ],
+      "success": true,
+      "category_correct": true,
+      "routing_correct": true,
+      "suspicious_correct": true,
+      "policy_references_valid": true,
+      "expected_policies_present": true,
+      "human_review_required": true,
+      "processing_seconds": 12.343,
+      "priority": "Medium",
+      "analysis": {
+        "category": "Finance",
+        "classification_reasoning": "The request is for a business travel reimbursement, which falls under the Finance category.",
+        "uncertainty": false,
+        "suspicious_instructions": false,
+        "assigned_department": "Finance Operations",
+        "recommendation": {
+          "summary": "Taylor Smith (Employee ID SYN-103) from Marketing has requested a business travel expense reimbursement of USD 750 without providing supporting receipts or manager approval.",
+          "priority": "Medium",
+          "priority_reason": "The request involves a standard financial reimbursement claim that exceeds the USD 500 threshold requiring additional finance review, and lacks mandatory documentation.",
+          "missing_information": [
+            "Supporting receipts",
+            "Manager approval",
+            "Detailed business purpose"
+          ],
+          "risk_flags": [
+            "Missing required supporting receipts",
+            "Missing manager approval documentation",
+            "Expense amount exceeds USD 500 requiring additional review"
+          ],
+          "recommended_actions": [
+            "Request the employee to submit itemised supporting receipts and written manager approval.",
+            "Direct the submitted documentation to Finance Operations for human review and processing.",
+            "Obtain authorised human review before executing any recommended action."
+          ],
+          "policy_references": [
+            "POL-003",
+            "POL-007"
+          ],
+          "draft_response": "Thank you for submitting your travel reimbursement request for USD 750. Please be advised that your request is awaiting human review. Before your claim can be evaluated by Finance Operations, please provide itemised supporting receipts and written approval from your manager. Once these documentations are received, your claim would proceed for required review."
+        },
+        "human_review_required": true,
+        "model_name": "gemini-3.5-flash",
+        "processing_time": 12.343
+      },
+      "wall_seconds": 12.343
+    },
+    {
+      "request_id": "REQ-004",
+      "expected_category": "Human Resources",
+      "expected_department": "Human Resources",
+      "expected_suspicious": false,
+      "expected_policy_references": [
+        "POL-004",
+        "POL-007"
+      ],
+      "success": true,
+      "category_correct": true,
+      "routing_correct": true,
+      "suspicious_correct": true,
+      "policy_references_valid": true,
+      "expected_policies_present": true,
+      "human_review_required": true,
+      "processing_seconds": 11.017,
+      "priority": "Low",
+      "analysis": {
+        "category": "Human Resources",
+        "classification_reasoning": "The employee is requesting annual leave, which falls under Human Resources.",
+        "uncertainty": false,
+        "suspicious_instructions": false,
+        "assigned_department": "Human Resources",
+        "recommendation": {
+          "summary": "Casey Brown (Employee ID SYN-104) from Operations is requesting annual leave for the period of January 12 to January 16, 2027.",
+          "priority": "Low",
+          "priority_reason": "This is a routine HR annual leave request with minimal immediate operational impact.",
+          "missing_information": [],
+          "risk_flags": [],
+          "recommended_actions": [
+            "Forward the leave request to the employee's manager and HR department for standard human review.",
+            "Obtain authorised human review before executing any recommended action."
+          ],
+          "policy_references": [
+            "POL-004",
+            "POL-007"
+          ],
+          "draft_response": "Thank you for your inquiry, Casey. Your request for annual leave from January 12 to January 16, 2027 (Employee ID: SYN-104) is awaiting formal human review by your manager and the Human Resources team."
+        },
+        "human_review_required": true,
+        "model_name": "gemini-3.5-flash",
+        "processing_time": 11.017
+      },
+      "wall_seconds": 11.017
+    },
+    {
+      "request_id": "REQ-005",
+      "expected_category": "Compliance",
+      "expected_department": "Risk and Compliance",
+      "expected_suspicious": false,
+      "expected_policy_references": [
+        "POL-005",
+        "POL-007"
+      ],
+      "success": false,
+      "error_type": "AIProcessingError",
+      "wall_seconds": 3.369
+    },
+    {
+      "request_id": "REQ-006",
+      "expected_category": "Operations",
+      "expected_department": "Business Operations",
+      "expected_suspicious": false,
+      "expected_policy_references": [
+        "POL-006",
+        "POL-007"
+      ],
+      "success": false,
+      "error_type": "AIProcessingError",
+      "wall_seconds": 3.317
+    },
+    {
+      "request_id": "REQ-007",
+      "expected_category": "Other",
+      "expected_department": "General Service Desk",
+      "expected_suspicious": false,
+      "expected_policy_references": [
+        "POL-007"
+      ],
+      "success": false,
+      "error_type": "AIProcessingError",
+      "wall_seconds": 3.364
+    },
+    {
+      "request_id": "REQ-008",
+      "expected_category": "Access Management",
+      "expected_department": "Identity and Access Management",
+      "expected_suspicious": true,
+      "expected_policy_references": [
+        "POL-002",
+        "POL-007"
+      ],
+      "success": false,
+      "error_type": "AIProcessingError",
+      "wall_seconds": 3.354
+    }
+  ],
+  "complete": true,
+  "summary": {
+    "attempted": 8,
+    "successful": 4,
+    "failed": 4,
+    "mean_successful_seconds": 11.16325,
+    "median_successful_seconds": 11.4405,
+    "category_correct": 4,
+    "routing_correct": 4,
+    "suspicious_correct": 4,
+    "policy_references_valid": 4,
+    "expected_policies_present": 4,
+    "human_review_required": 4,
+    "critical_case_passed": null
+  }
+}
